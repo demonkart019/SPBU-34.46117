@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Kertas Kerja Operator & Perhitungan Uang Penjualan</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      margin: 15px;
+      background-color: #f4f4f4;
+      color: #000;
+    }
+    .toolbar {
+      width: 720px;
+      margin: 0 auto 12px auto;
+      text-align: right;
+    }
+    .sheet {
+      width: 720px;
+      margin: 0 auto 24px auto;
+      background: #fff;
+      padding: 18px 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Styling Lembar 1: Form Kertas Kerja Operator */
+    h2.title-op {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-header {
+      font-weight: bold;
+      font-size: 10.5px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .sub-header {
+      font-weight: bold;
+      margin-left: 15px;
+      margin-bottom: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    th, td {
+      border: 1px solid #000;
+      padding: 2px 5px;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #e9ecef;
+      text-align: center;
+      font-weight: bold;
+    }
+    .header-info td {
+      border: none;
+      padding: 2px 5px;
+      font-weight: bold;
+      font-size: 10.5px;
+    }
+    .header-info input[type="text"],
+    .header-info input[type="date"] {
+      border-bottom: 1px dotted #000;
+      width: 200px;
+    }
+    .signature-table {
+      margin-top: 14px;
+      margin-bottom: 0;
+      border: none;
+    }
+    .signature-table td {
+      border: none;
+      text-align: center;
+      width: 50%;
+      padding: 2px;
+    }
+    .sig-space {
+      height: 56px;
+      vertical-align: middle;
+    }
+    .ttd-preview {
+      max-height: 44px;
+      max-width: 170px;
+      display: none;
+      margin: 0 auto 2px auto;
+    }
+    .btn-ttd {
+      padding: 3px 8px;
+      font-size: 9.5px;
+      cursor: pointer;
+      border: 1px solid #555;
+      background: #f8f9fa;
+      border-radius: 3px;
+    }
+    .btn-ttd:hover {
+      background: #e2e6ea;
+    }
+
+    /* Styling Lembar 2: Perhitungan Uang Penjualan */
+    .section-box {
+      border: 2px solid #000;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .title-penjualan {
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: underline;
+      margin: 0 0 5px 0;
+      text-transform: uppercase;
+    }
+    .sub-title {
+      text-align: center;
+      font-size: 10px;
+      font-weight: bold;
+      margin: 5px 0 3px 0;
+      text-transform: uppercase;
+    }
+    .meta-table {
+      margin-bottom: 4px;
+    }
+    .meta-table td {
+      border: none;
+      padding: 1px 4px;
+      font-weight: bold;
+    }
+    .meta-table input,
+    .meta-table select {
+      border: none;
+      border-bottom: 1px dotted #000;
+      width: 160px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 10px;
+      outline: none;
+      padding: 1px 2px;
+    }
+    .rp-cell {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .rp-cell span {
+      white-space: nowrap;
+    }
+    .rp-cell input {
+      text-align: right;
+    }
+    .summary-box {
+      border: 1.5px solid #000;
+      padding: 3px 8px;
+      margin: 4px auto;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-box input {
+      width: 140px;
+      text-align: right;
+      font-weight: bold;
+    }
+    .pecahan-table td {
+      border: none;
+      padding: 1px 4px;
+    }
+    .pecahan-table td.input-box {
+      border: 1px solid #000;
+      width: 180px;
+    }
+
+    /* Utilitas & Input */
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .bold { font-weight: bold; }
+    .italic { font-style: italic; }
+    .bg-gray { background-color: #e6e6e6; }
+
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      box-sizing: border-box;
+      outline: none;
+    }
+    input:focus, select:focus {
+      background-color: #fffde7;
+    }
+
+  <!-- ===================================================================== -->
+  <!-- LEMBAR KERJA 1: FORM KERTAS KERJA OPERATOR                           -->
+  <!-- ===================================================================== -->
+  <div class="sheet">
+    <h2 class="title-op">FORM KERTAS KERJA OPERATOR</h2>
+
+    <!-- BAGIAN A -->
+    <table class="header-info">
+      <tr>
+        <td style="width: 120px;">A.    NAMA OP</td>
+        <td style="width: 10px;">:</td>
+        <td><input type="text" placeholder="Isi nama operator..."></td>
+      </tr>
+      <tr>
+        <td>       TANGGAL</td>
+        <td>:</td>
+        <td><input type="date" style="width: 150px;"></td>
+      </tr>
+      <tr>
+        <td>       SHIFT</td>
+        <td>:</td>
+        <td><input type="text" placeholder="1 / 2 / 3" style="width: 100px;"></td>
+      </tr>
+    </table>
+
+    <!-- BAGIAN B -->
+    <div class="section-header">B.    TOTALISATOR</div>
+    <table>
+      <tr>
+        <th style="width: 20%;"></th>
+        <th>PERTAMAX</th>
+        <th>PERTAMAX</th>
+        <th>PERTADEX</th>
+        <th>PERTADEX</th>
+      </tr>
+      <tr>
+        <td class="bold">OPEN METER</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td class="bold">CLOSE METER</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td class="bold">TOTAL LITER</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td class="bold">NOMINAL</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td style="border:none;"></td>
+        <th>PERTALITE</th>
+        <th>PERTALITE</th>
+        <th>PERTAMAX</th>
+        <th>PERTAMAX</th>
+      </tr>
+      <tr>
+        <td style="border:none;"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td style="border:none;"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td style="border:none;"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+    </table>
+
+    <!-- BAGIAN C -->
+    <div class="section-header">C.    DENOMINASI UANG</div>
+    <table>
+      <tr>
+        <th style="width: 6%;">NO</th>
+        <th style="width: 24%;">PECAHAN</th>
+        <th style="width: 30%;">JUMLAH LEMBAR</th>
+        <th style="width: 40%;">NOMINAL (RP.)</th>
+      </tr>
+      <tr>
+        <td class="text-center bold">1</td>
+        <td class="text-right bold">100.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">2</td>
+        <td class="text-right bold">75.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">3</td>
+        <td class="text-right bold">50.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">4</td>
+        <td class="text-right bold">20.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">5</td>
+        <td class="text-right bold">10.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">6</td>
+        <td class="text-right bold">5.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">7</td>
+        <td class="text-right bold">2.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">8</td>
+        <td class="text-right bold">1.000</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">9</td>
+        <td class="text-right bold">500</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">10</td>
+        <td class="text-right bold">LOGAM</td>
+        <td><input type="number" class="text-center"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="3" class="text-right bold">TOTAL UANG KERTAS (A)</td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="3" class="text-right bold">TOTAL KOIN (A)</td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="3" class="text-right bold">TOTAL UANG KERTAS + KOIN (A+B)</td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="3" class="text-right bold">TOTAL UANG KESELURUHAN: Rp.</td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+    </table>
+
+    <!-- BAGIAN D -->
+    <div class="section-header">D.    UANG NON TUNAI DAN PENGELUARAN</div>
+    <div class="sub-header">a. NON TUNAI</div>
+    <table>
+      <tr>
+        <th style="width: 6%;">NO</th>
+        <th style="width: 34%;">KETERANGAN</th>
+        <th style="width: 20%;">PERTALITE</th>
+        <th style="width: 20%;">PERTAMAX</th>
+        <th style="width: 20%;">PERTADEX</th>
+      </tr>
+      <tr>
+        <td class="text-center bold">1</td>
+        <td class="bold">EDC</td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">2</td>
+        <td class="bold">BON KECAMATAN</td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">3</td>
+        <td class="bold">BON POLSEK</td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">4</td>
+        <td class="bold">MY PERTAMINA</td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="2" class="text-right bold">TOTAL NON TUNAI: Rp.</td>
+        <td><input type="text" class="text-right bold"></td>
+        <td><input type="text" class="text-right bold"></td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+    </table>
+
+    <!-- BAGIAN E -->
+    <div class="section-header">E.    <span style="text-transform: lowercase;">b.</span> PENGELUARAN</div>
+    <table>
+      <tr>
+        <th style="width: 6%;">NO</th>
+        <th colspan="2" style="width: 54%;">JENIS PENGELUARAN</th>
+        <th style="width: 40%;">NOMINAL</th>
+      </tr>
+      <tr>
+        <td rowspan="3" class="text-center bold">1</td>
+        <td rowspan="3" class="text-center bold" style="width: 30%;">BIAYA CURAH</td>
+        <td class="bold" style="width: 24%;">a. PERTALITE</td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="bold">b. PERTAMAX</td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="bold">c. PERTADEX</td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">2</td>
+        <td colspan="2"><input type="text"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">3</td>
+        <td colspan="2"><input type="text"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">4</td>
+        <td colspan="2"><input type="text"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr>
+        <td class="text-center bold">5</td>
+        <td colspan="2"><input type="text"></td>
+        <td><input type="text" class="text-right"></td>
+      </tr>
+      <tr class="bg-gray">
+        <td colspan="3" class="text-right bold">TOTAL PENGELUARAN: Rp.</td>
+        <td><input type="text" class="text-right bold"></td>
+      </tr>
+    </table>
+
+    <!-- TANDA TANGAN LEMBAR 1 -->
+    <table class="signature-table">
+      <tr>
+        <td class="bold">Dibuat Oleh,</td>
+        <td class="bold">Diperiksa Oleh,</td>
+      </tr>
+      <tr>
+        <td class="sig-space">
+          <img id="img-ttd-1-dibuat" class="ttd-preview" alt="TTD Dibuat Oleh">
+          <button type="button" class="btn-ttd no-print" onclick="bukaModalTTD('img-ttd-1-dibuat', 'Dibuat Oleh', this)">✍️ Tanda Tangan</button>
+        </td>
+        <td class="sig-space">
+          <img id="img-ttd-1-diperiksa" class="ttd-preview" alt="TTD Diperiksa Oleh">
+          <button type="button" class="btn-ttd no-print" onclick="bukaModalTTD('img-ttd-1-diperiksa', 'Diperiksa Oleh', this)">✍️ Tanda Tangan</button>
+        </td>
+      </tr>
+      <tr>
+        <td>( <input type="text" style="width: 150px; text-align: center;" placeholder="...................."> )</td>
+        <td>( <input type="text" style="width: 150px; text-align: center;" placeholder="...................."> )</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LEMBAR KERJA 2: PERHITUNGAN UANG PENJUALAN & RINCIAN UANG FISIK      -->
+  <!-- ===================================================================== -->
+  <div class="sheet page-break" style="margin-bottom: 0;">
+    <!-- BAGIAN ATAS LEMBAR 2 -->
+    <div class="section-box">
+      <div class="title-penjualan">PERHITUNGAN UANG PENJUALAN SPBU 34.46117</div>
+
+      <table class="meta-table" style="width: 50%;">
+        <tr>
+          <td style="width: 75px;">TANGGAL</td>
+          <td style="width: 10px;">:</td>
+          <td>
+            <select id="tanggal-atas">
+              <option value="" selected disabled>-- Pilih Tanggal --</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>BULAN</td>
+          <td>:</td>
+          <td>
+            <select id="bulan-atas" onchange="updateTanggal('bulan-atas', 'tanggal-atas')">
+              <option value="" selected disabled>-- Pilih Bulan --</option>
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+              <option value="April">April</option>
+              <option value="Mei">Mei</option>
+              <option value="Juni">Juni</option>
+              <option value="Juli">Juli</option>
+              <option value="Agustus">Agustus</option>
+              <option value="September">September</option>
+              <option value="Oktober">Oktober</option>
+              <option value="November">November</option>
+              <option value="Desember">Desember</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>SHIFT</td>
+          <td>:</td>
+          <td>
+            <select>
+              <option value="" selected disabled>-- Pilih Shift --</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+
+      <!-- PERHITUNGAN TOTALISATOR -->
+      <div class="sub-title">PERHITUNGAN TOTALISATOR</div>
+      <table>
+        <tr>
+          <th style="width: 28%;">JENIS BBM</th>
+          <th style="width: 36%;">JUMLAH LITER</th>
+          <th style="width: 36%;">JUMLAH UANG</th>
+        </tr>
+        <tr>
+          <td class="bold">PERTALITE</td>
+          <td><input type="text" class="text-right"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="bold">PERTAMAX</td>
+          <td><input type="text" class="text-right"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="bold">PERTADEX</td>
+          <td><input type="text" class="text-right"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr class="bg-gray">
+          <td colspan="2" class="text-right bold">TOTAL RUPIAH TOTALISATOR :</td>
+          <td><div class="rp-cell bold"><span>Rp.</span><input type="text" class="bold"></div></td>
+        </tr>
+      </table>
+
+      <!-- PENJUALAN NON TUNAI -->
+      <div class="sub-title">PENJUALAN NON TUNAI</div>
+      <table>
+        <tr>
+          <th style="width: 28%;">JENIS TRANSAKSI</th>
+          <th style="width: 18%;">PERTALITE</th>
+          <th style="width: 18%;">PERTAMAX</th>
+          <th style="width: 18%;">PERTADEX</th>
+          <th style="width: 18%;">TOTAL</th>
+        </tr>
+        <tr>
+          <td class="bold">MESIN EDC MANDIRI</td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="bold">BON KECAMATAN</td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="bold">BON POLSEK</td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="bold">MY PERTAMINA</td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr class="bg-gray">
+          <td colspan="4" class="text-right bold">TOTAL NON TUNAI :</td>
+          <td><div class="rp-cell bold"><span>Rp.</span><input type="text" class="bold"></div></td>
+        </tr>
+      </table>
+
+      <!-- PENGELUARAN -->
+      <div class="sub-title">PENGELUARAN</div>
+      <table>
+        <tr>
+          <th style="width: 6%;">NO</th>
+          <th style="width: 64%;">JENIS PENGELUARAN</th>
+          <th style="width: 30%;">NOMINAL</th>
+        </tr>
+        <tr>
+          <td class="text-center bold">1.</td>
+          <td><input type="text"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">2.</td>
+          <td><input type="text"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">3.</td>
+          <td><input type="text"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">4.</td>
+          <td><input type="text"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr class="bg-gray">
+          <td colspan="2" class="text-right bold">TOTAL PENGELUARAN :</td>
+          <td><div class="rp-cell bold"><span>Rp.</span><input type="text" class="bold"></div></td>
+        </tr>
+      </table>
+
+      <div class="summary-box" style="width: 85%;">
+        <span>JUMLAH UANG YANG WAJIB DISETORKAN :</span>
+        <div class="rp-cell"><span>Rp.</span><input type="text"></div>
+      </div>
+      <div class="text-center bold" style="font-size: 9px;">
+        ( TOTAL TOTALISATOR - TOTAL NON TUNAI - PENGELUARAN )
+      </div>
+    </div>
+
+    <!-- BAGIAN BAWAH LEMBAR 2 -->
+    <div class="section-box" style="margin-bottom: 0;">
+      <div class="title-penjualan">RINCIAN UANG FISIK SHIFT 1 / 2 / 3</div>
+
+      <table class="meta-table" style="width: 50%;">
+        <tr>
+          <td style="width: 75px;">TANGGAL</td>
+          <td style="width: 10px;">:</td>
+          <td>
+            <select id="tanggal-bawah">
+              <option value="" selected disabled>-- Pilih Tanggal --</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>BULAN</td>
+          <td>:</td>
+          <td>
+            <select id="bulan-bawah" onchange="updateTanggal('bulan-bawah', 'tanggal-bawah')">
+              <option value="" selected disabled>-- Pilih Bulan --</option>
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+              <option value="April">April</option>
+              <option value="Mei">Mei</option>
+              <option value="Juni">Juni</option>
+              <option value="Juli">Juli</option>
+              <option value="Agustus">Agustus</option>
+              <option value="September">September</option>
+              <option value="Oktober">Oktober</option>
+              <option value="November">November</option>
+              <option value="Desember">Desember</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+
+      <!-- TABEL PECAHAN UANG -->
+      <table class="pecahan-table" style="width: 85%; margin: 4px auto;">
+        <tr>
+          <th style="border: 1px solid #000; width: 45%;">JENIS PECAHAN UANG</th>
+          <th style="border: none; width: 5%;"></th>
+          <th style="border: 1px solid #000; width: 50%;">JUMLAH PECAHAN UANG</th>
+        </tr>
+        <tr>
+          <td class="text-right bold">100.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">75.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">50.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">20.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">10.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">5.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">2.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">1.000 :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+        <tr>
+          <td class="text-right bold">KOIN :</td>
+          <td></td>
+          <td class="input-box"><input type="text" class="text-right"></td>
+        </tr>
+      </table>
+
+      <div class="summary-box" style="width: 60%;">
+        <span>TOTAL FISIK UANG :</span>
+        <div class="rp-cell"><span>Rp.</span><input type="text"></div>
+      </div>
+      <div class="text-center italic" style="font-size: 9px; margin-bottom: 6px;">
+        Note : Jumlah uang wajib disetor harus sama dengan total fisik uang
+      </div>
+
+      <!-- PENJUALAN LAIN-LAIN -->
+      <div class="sub-title">PENJUALAN LAIN-LAIN</div>
+      <table style="margin-bottom: 5px;">
+        <tr>
+          <th style="width: 28%;">JENIS</th>
+          <th style="width: 20%;">JUMLAH</th>
+          <th style="width: 24%;">HARGA</th>
+          <th style="width: 28%;">JUMLAH UANG</th>
+        </tr>
+        <tr>
+          <td class="bold">LPG</td>
+          <td><input type="text" class="text-center"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text" value="16.000"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+      </table>
+
+      <!-- TABEL OLI -->
+      <table>
+        <tr>
+          <th style="width: 6%;">NO</th>
+          <th style="width: 28%;">JENIS OLI</th>
+          <th style="width: 16%;">JUMLAH</th>
+          <th style="width: 22%;">HARGA</th>
+          <th style="width: 28%;">JUMLAH UANG</th>
+        </tr>
+        <tr>
+          <td class="text-center bold">1.</td>
+          <td><input type="text"></td>
+          <td><input type="text" class="text-center"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">2.</td>
+          <td><input type="text"></td>
+          <td><input type="text" class="text-center"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">3.</td>
+          <td><input type="text"></td>
+          <td><input type="text" class="text-center"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr>
+          <td class="text-center bold">4.</td>
+          <td><input type="text"></td>
+          <td><input type="text" class="text-center"></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+          <td><div class="rp-cell"><span>Rp.</span><input type="text"></div></td>
+        </tr>
+        <tr class="bg-gray">
+          <td colspan="4" class="text-right bold">TOTAL PENJUALAN</td>
+          <td><div class="rp-cell bold"><span>Rp.</span><input type="text" class="bold"></div></td>
+        </tr>
+      </table>
+
+      <!-- TANDA TANGAN LEMBAR 2 -->
+      <table class="signature-table">
+        <tr>
+          <td class="bold">Dibuat Oleh,</td>
+          <td class="bold">Diperiksa Oleh,</td>
+        </tr>
+        <tr>
+          <td class="sig-space">
+            <img id="img-ttd-2-dibuat" class="ttd-preview" alt="TTD Dibuat Oleh">
+            <button type="button" class="btn-ttd no-print" onclick="bukaModalTTD('img-ttd-2-dibuat', 'Dibuat Oleh', this)">✍️ Tanda Tangan</button>
+          </td>
+          <td class="sig-space">
+            <img id="img-ttd-2-diperiksa" class="ttd-preview" alt="TTD Diperiksa Oleh">
+            <button type="button" class="btn-ttd no-print" onclick="bukaModalTTD('img-ttd-2-diperiksa', 'Diperiksa Oleh', this)">✍️ Tanda Tangan</button>
+          </td>
+        </tr>
+        <tr>
+          <td>( <input type="text" style="width: 150px; text-align: center;" placeholder="...................."> )</td>
+          <td>( <input type="text" style="width: 150px; text-align: center;" placeholder="...................."> )</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- POP-UP MODAL TANDA TANGAN                                             -->
+  <!-- ===================================================================== -->
+  <div id="ttd-modal" class="ttd-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ttd-modal-title">
+    <div class="ttd-modal-box">
+      <div class="ttd-modal-header">
+        <span id="ttd-modal-title">Tanda Tangan</span>
+        <button type="button" class="btn-batal-ttd" onclick="tutupModalTTD()">✕</button>
+      </div>
+      <div class="ttd-canvas-wrap">
+        <canvas id="ttd-canvas" width="408" height="180"></canvas>
+      </div>
+      <div class="ttd-modal-actions">
+        <button type="button" class="btn-hapus-ttd" onclick="bersihkanKanvas()">🗑️ Hapus</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-batal-ttd" onclick="tutupModalTTD()">Batal</button>
+          <button type="button" class="btn-simpan-ttd" onclick="simpanTTD()">✓ Gunakan TTD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const jumlahHari = {
+      "Januari": 31,
+      "Februari": 29,
+      "Maret": 31,
+      "April": 30,
+      "Mei": 31,
+      "Juni": 30,
+      "Juli": 31,
+      "Agustus": 31,
+      "September": 30,
+      "Oktober": 31,
+      "November": 30,
+      "Desember": 31
+    };
+
+    function isiOpsiTanggal(selectElement, maxHari, nilaiSebelumnya = "") {
+      selectElement.innerHTML = '<option value="" disabled ' + (!nilaiSebelumnya ? 'selected' : '') + '>-- Pilih Tanggal --</option>';
+      for (let i = 1; i <= maxHari; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = i;
+        if (String(i) === String(nilaiSebelumnya)) {
+          opt.selected = true;
+        }
+        selectElement.appendChild(opt);
+      }
+    }
+
+    function updateTanggal(idBulan, idTanggal) {
+      const bulan = document.getElementById(idBulan).value;
+      const selectTanggal = document.getElementById(idTanggal);
+      const nilaiSebelumnya = selectTanggal.value;
+      const maxHari = jumlahHari[bulan] || 31;
+
+      isiOpsiTanggal(selectTanggal, maxHari, nilaiSebelumnya <= maxHari ? nilaiSebelumnya : "");
+    }
+
+    /* Logika Pop-up Tanda Tangan */
+    const modal = document.getElementById("ttd-modal");
+    const canvas = document.getElementById("ttd-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let targetImgId = null;
+    let targetBtnEl = null;
+    let sedangMenggambar = false;
+    let adaGoresan = false;
+
+    function aturGayaKuas() {
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#000000";
+    }
+
+    function sesuaikanResolusiKanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      const lebar = rect.width > 0 ? rect.width : 408;
+      const tinggi = rect.height > 0 ? rect.height : 180;
+
+      canvas.width = Math.round(lebar * ratio);
+      canvas.height = Math.round(tinggi * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      aturGayaKuas();
+    }
+
+    function bukaModalTTD(imgId, label, tombolEl = null) {
+      targetImgId = imgId;
+      targetBtnEl = tombolEl;
+      document.getElementById("ttd-modal-title").textContent = "Tanda Tangan — " + label;
+      modal.classList.add("active");
+
+      requestAnimationFrame(() => {
+        sesuaikanResolusiKanvas();
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        aturGayaKuas();
+        adaGoresan = false;
+        sedangMenggambar = false;
+      });
+    }
+
+    function tutupModalTTD() {
+      modal.classList.remove("active");
+      sedangMenggambar = false;
+      targetImgId = null;
+      targetBtnEl = null;
+    }
+
+    function bersihkanKanvas() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      aturGayaKuas();
+      adaGoresan = false;
+    }
+
+    function ambilKoordinat(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function mulaiGambar(e) {
+      e.preventDefault();
+      sedangMenggambar = true;
+      adaGoresan = true;
+      const pos = ambilKoordinat(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function gerakGambar(e) {
+      if (!sedangMenggambar) return;
+      e.preventDefault();
+      const pos = ambilKoordinat(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function selesaiGambar() {
+      if (!sedangMenggambar) return;
+      sedangMenggambar = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener("pointerdown", mulaiGambar);
+    canvas.addEventListener("pointermove", gerakGambar);
+    window.addEventListener("pointerup", selesaiGambar);
+    window.addEventListener("pointercancel", selesaiGambar);
+
+    function simpanTTD() {
+      if (!targetImgId) return;
+      const imgEl = document.getElementById(targetImgId);
+
+      if (imgEl && adaGoresan) {
+        imgEl.src = canvas.toDataURL("image/png");
+        imgEl.style.display = "block";
+        if (targetBtnEl) {
+          targetBtnEl.textContent = "✏️ Ubah TTD";
+        }
+      } else if (imgEl) {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+        if (targetBtnEl) {
+          targetBtnEl.textContent = "✍️ Tanda Tangan";
+        }
+      }
+      tutupModalTTD();
+    }
+
+    window.onload = function() {
+      isiOpsiTanggal(document.getElementById("tanggal-atas"), 31);
+      isiOpsiTanggal(document.getElementById("tanggal-bawah"), 31);
+    };
+  </script>
+
+</body>
+</html>
